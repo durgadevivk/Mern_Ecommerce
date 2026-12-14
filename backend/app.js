@@ -7,10 +7,10 @@ const app = express();
 
 // Import routes
 const authRouter = require('./routes/authRouter');
-const productRouter = require('./routes/productRouter');
-const cartRouter = require('./routes/CartRouter');
-const orderRouter = require('./routes/orderRouter');
-const adminRouter = require('./routes/adminRouter');
+//const productRouter = require('./routes/productRouter');
+//const cartRouter = require('./routes/CartRouter');
+//const orderRouter = require('./routes/orderRouter');
+//const adminRouter = require('./routes/adminRouter');
 
 // Middleware
 app.use(cors({
