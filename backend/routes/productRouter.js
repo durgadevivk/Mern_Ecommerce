@@ -3,7 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const {
-  createProduct,getAllProducts,getProductById
+  createProduct,getAllProducts,getProductById,updateProduct
 } = require('../controllers/productController');
 
 const {
@@ -27,12 +27,12 @@ router.post(
 );
 
 // Update product (Seller/Admin)
-//router.put(
-  //'/:id',
-  //isAuthenticated,
-  //allowRoles('seller', 'admin'),
-  //updateProduct
-//);
+router.put(
+  '/:id',
+  isAuthenticated,
+  allowRoles('seller', 'admin'),
+  updateProduct
+);
 
 // Delete product (Seller/Admin)
 // router.delete(
