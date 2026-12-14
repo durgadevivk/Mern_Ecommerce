@@ -1,0 +1,41 @@
+
+const Product = require('../models/Product');
+
+// 1. Create a new product (Admin/Seller)
+const createProduct = async (req, res) => {
+  try {
+    const { name, description, price, category, image_url, stock } = req.body;
+
+    const product = new Product({
+      name,
+      description,
+      price,
+      category,
+      image_url,
+      stock
+    });
+
+    const savedProduct = await product.save();
+
+    res.status(201).json({
+      success: true,
+      message: 'Product created successfully',
+      product: savedProduct
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+
+
+
+
+module.exports = {
+  createProduct
+ 
+};

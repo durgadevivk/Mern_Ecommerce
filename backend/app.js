@@ -7,7 +7,7 @@ const app = express();
 
 // Import routes
 const authRouter = require('./routes/authRouter');
-//const productRouter = require('./routes/productRouter');
+const productRouter = require('./routes/productRouter');
 //const cartRouter = require('./routes/CartRouter');
 //const orderRouter = require('./routes/orderRouter');
 //const adminRouter = require('./routes/adminRouter');
@@ -32,7 +32,8 @@ app.get('/', (req, res) => {
 
 // API routes
  app.use('/api/v1/auth', authRouter);
-// app.use('/api/v1/products', productRouter);
+ 
+ app.use('/api/v1/products', productRouter);
 // app.use('/api/v1/cart', cartRouter);
 // app.use('/api/v1/orders', orderRouter);
 // app.use('/api/v1/admin', adminRouter);
