@@ -3,7 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const {
-  createProduct
+  createProduct,getAllProducts
 } = require('../controllers/productController');
 
 const {
@@ -13,7 +13,7 @@ const {
 
 
 // Get all products (Public)
-//router.get('/', getAllProducts);
+router.get('/', getAllProducts);
 
 // Get single product (Public)
 //router.get('/:id', getProductById);

@@ -31,11 +31,29 @@ const createProduct = async (req, res) => {
   }
 };
 
+// 2. Get all products (Public)
+const getAllProducts = async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true });
+
+    res.status(200).json({
+      success: true,
+      count: products.length,
+      products
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
 
 
 
 
 module.exports = {
-  createProduct
+  createProduct,getAllProducts
  
 };
