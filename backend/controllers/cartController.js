@@ -83,6 +83,36 @@ const addToCart = async (req, res) => {
     });
   }
 };
+// 2. Get user's cart
+const getCart = async (req, res) => {
+  try {
+    const cart = await Cart.findOne({
+      user: req.userId
+    }).populate('items.product');
+
+    if (!cart) {
+      return res.status(200).json({
+        success: true,
+        message: 'Your cart is empty',
+        cart: {
+          items: []
+        }
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      cart
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 module.exports = {
-  addToCart
+  addToCart,getCart
 };

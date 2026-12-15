@@ -3,7 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const {
-  addToCart
+  addToCart,getCart
  
 } = require('../controllers/cartController');
 
@@ -16,7 +16,7 @@ router.use(isAuthenticated, allowRoles('customer'));
 router.post('/add', addToCart);
 
 // Get logged-in customer's cart
-//router.get('/', getCart);
+router.get('/', getCart);
 
 // Update product quantity
 //router.put('/update/:productId', updateCartItem);
