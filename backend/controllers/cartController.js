@@ -226,8 +226,39 @@ const removeFromCart = async (req, res) => {
     });
   }
 };
+// 5. Clear entire cart
+const clearCart = async (req, res) => {
+  try {
+    const cart = await Cart.findOne({
+      user: req.userId
+    });
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: 'Cart not found'
+      });
+    }
+
+    cart.items = [];
+
+    await cart.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Cart cleared successfully',
+      cart
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
 
 
 module.exports = {
-  addToCart,getCart,updateCartItem,removeFromCart
+  addToCart,getCart,updateCartItem,removeFromCart,clearCart
 };
