@@ -3,7 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const {
-  addToCart,getCart,updateCartItem
+  addToCart,getCart,updateCartItem,removeFromCart
  
 } = require('../controllers/cartController');
 
@@ -22,7 +22,7 @@ router.get('/', getCart);
 router.put('/:productId', updateCartItem);
 
 // Remove product from cart
-//router.delete('/remove/:productId', removeFromCart);
+router.delete('/remove/:productId', removeFromCart);
 
 // Clear entire cart
 //router.delete('/clear', clearCart);

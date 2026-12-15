@@ -181,7 +181,53 @@ const updateCartItem = async (req, res) => {
     });
   }
 };
+// 4. Remove product from cart
+const removeFromCart = async (req, res) => {
+  try {
+    const { productId } = req.params;
+
+    const cart = await Cart.findOne({
+      user: req.userId
+    });
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: 'Cart not found'
+      });
+    }
+
+    const itemIndex = cart.items.findIndex(
+      item => item.product.toString() === productId
+    );
+
+    if (itemIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        message: 'Product not found in cart'
+      });
+    }
+
+    cart.items.splice(itemIndex, 1);
+
+    await cart.save();
+    await cart.populate('items.product');
+
+    res.status(200).json({
+      success: true,
+      message: 'Product removed from cart successfully',
+      cart
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 
 module.exports = {
-  addToCart,getCart,updateCartItem
+  addToCart,getCart,updateCartItem,removeFromCart
 };
