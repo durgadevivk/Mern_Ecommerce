@@ -112,7 +112,76 @@ const getCart = async (req, res) => {
     });
   }
 };
+// 3. Update product quantity
+const updateCartItem = async (req, res) => {
+  try {
+    const { quantity } = req.body;
+    const { productId } = req.params;
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      return res.status(400).json({
+        success: false,
+        message: 'Quantity must be a positive integer'
+      });
+    }
+
+    const product = await Product.findById(productId);
+
+    if (!product || !product.isActive) {
+      return res.status(404).json({
+        success: false,
+        message: 'Product not found or inactive'
+      });
+    }
+
+    if (quantity > product.stock) {
+      return res.status(400).json({
+        success: false,
+        message: 'Requested quantity exceeds available stock'
+      });
+    }
+
+    const cart = await Cart.findOne({
+      user: req.userId
+    });
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: 'Cart not found'
+      });
+    }
+
+    const item = cart.items.find(
+      item => item.product.toString() === productId
+    );
+
+    if (!item) {
+      return res.status(404).json({
+        success: false,
+        message: 'Product not found in cart'
+      });
+    }
+
+    item.quantity = quantity;
+
+    await cart.save();
+    await cart.populate('items.product');
+
+    res.status(200).json({
+      success: true,
+      message: 'Cart quantity updated successfully',
+      cart
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
 
 module.exports = {
-  addToCart,getCart
+  addToCart,getCart,updateCartItem
 };
