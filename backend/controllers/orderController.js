@@ -75,7 +75,53 @@ const createOrder = async (req, res) => {
         });
     }
 };
+// Get all orders of logged-in user
+const getMyOrders = async (req, res) => {
+    try {
+        const orders = await Order.find({ user: req.userId })
+            .populate('items.product')
+            .sort({ createdAt: -1 });
 
+        res.status(200).json({
+            message: 'Orders fetched successfully',
+            orders
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to fetch orders',
+            error: error.message
+        });
+    }
+};
+// Get single order by ID
+const getOrderById = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const order = await Order.findOne({
+            _id: id,
+            user: req.userId
+        }).populate('items.product');
+
+        if (!order) {
+            return res.status(404).json({
+                message: 'Order not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Order fetched successfully',
+            order
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to fetch order',
+            error: error.message
+        });
+    }
+};
 module.exports = {
-    createOrder
+    createOrder,getMyOrders,getOrderById
 };
